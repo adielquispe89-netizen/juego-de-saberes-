@@ -1,0 +1,183 @@
+:root {
+  --rosa: #ff6fa5;
+  --rosa-claro: #ffd1e3;
+  --fondo-1: #1a0b33;
+  --fondo-2: #05020d;
+  --texto: #fff4f9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  background: radial-gradient(ellipse at 50% 45%, var(--fondo-1) 0%, var(--fondo-2) 75%);
+  color: var(--texto);
+  font-family: "Quicksand", system-ui, sans-serif;
+  user-select: none;
+}
+
+#galaxy { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- Frases ---------- */
+.frase {
+  position: fixed;
+  top: 7vh;
+  left: 0; right: 0;
+  padding: 0 7vw;
+  text-align: center;
+  font-family: "Dancing Script", "Brush Script MT", cursive;
+  font-weight: 700;
+  font-size: clamp(26px, 6.2vw, 52px);
+  line-height: 1.2;
+  color: #ffd9ea;
+  text-shadow: 0 0 18px rgba(255, 111, 165, .75), 0 0 40px rgba(179, 136, 255, .55);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1s ease, transform 1s ease;
+  pointer-events: none;
+}
+.frase.visible { opacity: 1; transform: translateY(0); }
+
+.hint {
+  position: fixed;
+  left: 0; right: 0;
+  top: calc(50% + 70px);
+  text-align: center;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(18px, 4vw, 26px);
+  color: var(--rosa-claro);
+  text-shadow: 0 0 12px rgba(255, 111, 165, .8);
+  animation: latido-texto 1.8s ease-in-out infinite;
+  transition: opacity .6s ease;
+  pointer-events: none;
+}
+.hint.fuera { animation: none; opacity: 0; }
+@keyframes latido-texto { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* ---------- Sticker de gatito flotante ---------- */
+.gatito {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(4vh, 16px) + 150px);
+  transform: translate(-50%, 14px) scale(.8);
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 18px 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .95);
+  color: #5a2a43;
+  font: 600 14px "Quicksand", sans-serif;
+  box-shadow: 0 6px 24px rgba(255, 111, 165, .45);
+  opacity: 0;
+  transition: opacity .5s ease, transform .5s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.gatito.visible { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.gatito-emoji { font-size: 34px; line-height: 1; }
+
+/* ---------- Pie: botón + contador ---------- */
+.pie {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: max(4vh, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+.pie.oculto { opacity: 0; transform: translateY(20px); pointer-events: none; }
+
+.btn-carta {
+  border: 0;
+  cursor: pointer;
+  padding: 12px 34px;
+  border-radius: 999px;
+  font: 600 16px "Quicksand", sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4d8d, #c2185b);
+  box-shadow: 0 6px 22px rgba(255, 77, 141, .55), 0 0 0 4px rgba(255, 255, 255, .06);
+  animation: pulso 2.2s ease-in-out infinite;
+}
+.btn-carta:active { transform: scale(.96); }
+@keyframes pulso { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+.contador-titulo { font-size: 12px; color: var(--rosa-claro); opacity: .85; }
+.contador { font-size: 15px; font-weight: 600; letter-spacing: .3px; color: #fff; text-shadow: 0 0 10px rgba(255,111,165,.7); }
+
+/* ---------- Modal de la carta ---------- */
+.modal {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 3, 18, .72);
+  backdrop-filter: blur(4px);
+  padding: 16px;
+  transition: opacity .35s ease;
+  z-index: 10;
+}
+.modal.oculto { opacity: 0; pointer-events: none; }
+
+.tarjeta-carta {
+  position: relative;
+  width: min(420px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #fff;
+  color: #3a2a35;
+  border-radius: 22px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  transform: scale(.94);
+  transition: transform .35s ease;
+  user-select: text;
+}
+.modal:not(.oculto) .tarjeta-carta { transform: scale(1); }
+
+.cerrar {
+  position: absolute; top: 8px; right: 12px;
+  z-index: 2;
+  border: 0; background: none;
+  font-size: 24px; line-height: 1;
+  color: #b58aa0; cursor: pointer;
+}
+
+.carrusel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 2px;
+}
+.carrusel::-webkit-scrollbar { display: none; }
+
+.item {
+  flex: 0 0 calc(50% - 6px);
+  scroll-snap-align: start;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #ffe3ee, #ffd1e3);
+  border: 1px solid #ffc2d9;
+  position: relative;
+  overflow: hidden;
+}
+.item .grande { position: absolute; top: 14%; left: 50%; transform: translateX(-50%); font-size: 52px; }
+.item .chico  { position: absolute; bottom: 12%; left: 50%; transform: translateX(-50%); font-size: 40px; }
+
+.item.gatito-card { background: linear-gradient(160deg, #fff4d6, #ffe0ec); border-color: #ffd7a8; }
+.item.gatito-card .grande { top: 12%; }
+.item.gatito-card .msg {
+  position: absolute; left: 8px; right: 8px; bottom: 9%;
+  text-align: center; font: 700 12px/1.3 "Quicksand", sans-serif; color: #8a3a5c;
+  background: #fff; border-radius: 12px; padding: 6px 4px;
+}
+
+.barra { height: 4px; border-radius: 4px; background: #f6dfe8; margin: 12px 0 14px; position: relative; }
+.barra-thumb { position: absolute; top: 0; left: 0; height: 100%; width: 40%; border-radius: 4px; background: #7a6b73; }
+
+.texto-carta { font-size: 13.5px; line-height: 1.65; }
+.texto-carta p { margin-bottom: 10px; }
+.saludo { font-weight: 700; font-size: 14px; }
+.despedida { font-family: "Dancing Script", cursive; font-size: 20px; color: #d81b60; margin-top: 14px; }
+.firma { font-family: "Dancing Script", cursive; font-size: 17px; color: #8a6a7a; text-align: right; }

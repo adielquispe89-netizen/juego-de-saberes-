@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Para Marisol 💫</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="galaxy"></canvas>
+
+  <h1 id="frase" class="frase"></h1>
+  <p id="hint" class="hint"></p>
+
+  <div id="gatito" class="gatito"><span id="gatitoEmoji" class="gatito-emoji"></span><span id="gatitoMsg" class="gatito-msg"></span></div>
+
+  <div id="pie"class="pie oculto">
+    <button id="btnCarta" class="btn-carta" type="button"></button>
+    <p class="contador-titulo" id="contadorTitulo"></p>
+    <p class="contador" id="contador"></p>
+  </div>
+
+  <div id="modal" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="tarjeta-carta">
+      <button id="cerrar" class="cerrar" type="button" aria-label="Cerrar">×</button>
+      <div id="carrusel" class="carrusel"></div>
+      <div class="barra"><div id="barraThumb" class="barra-thumb"></div></div>
+      <div class="texto-carta">
+        <p class="saludo" id="saludo"></p>
+        <div id="parrafos"></div>
+        <p class="despedida" id="despedida"></p>
+        <p class="firma" id="firma"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
