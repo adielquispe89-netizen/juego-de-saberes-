@@ -1,2 +1,2 @@
-# juego-de-saberes-
+# galaxia marizol -
 ISE ESTE JUEGO PARA JUGAR CON MI RUKA XD (M)
